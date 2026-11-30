@@ -1,0 +1,66 @@
+{% load static %}
+
+    <footer id="footer" class="footer dark-background">
+
+    <div class="container footer-top">
+      <div class="row gy-4">
+        <div class="col-lg-5 col-md-12 footer-about">
+          <a href="{% url "main:index" %}" class="logo d-flex align-items-center">
+            <img src="{% static "assets/img/logo.jpg" %}" alt="БІЛДІНГ ЕСТЕЙТ">
+          </a>
+        </div>
+
+        <div class="col-lg-2 col-6 footer-links">
+          <h4>БІЛДІНГ ЕСТЕЙТ</h4>
+          <ul>
+            <li><a href="{% url "main:index" %}">Головна</a></li>
+            <li><a href="{% url "main:about" %}">Про компанію</a></li>
+            <li><a href="{% url "services:services" %}" class="{% if current_url == 'services' %}active{% endif %}">Послуги</a></li>
+            <li><a href="{% url "portfolio:portfolio" %}" class="{% if current_url == 'portfolio' %}active{% endif %}">Проекти</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-2 col-6 footer-links">
+          <h4>Корисні посилання</h4>
+          <ul>
+            <li><a href="{% url "main:terms" %}">Умови користування</a></li>
+            <li><a href="{% url "main:privacy" %}">Політика конфеденційності</a></li>
+            <li><a href="{% url "cookie_consent_cookie_group_list" %}">Cookies</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3 col-md-12 footer-contact text-center text-md-start">
+          <h4>Контакти</h4>
+          <p>{{site_address}}</p>
+          <p>{{site_city}}</p>
+          <p>Україна</p>
+          <p class="mt-4">
+            <strong>Тел:</strong>
+            <a href="tel:{{ site_phone|cut:' '|cut:'-'|cut:'(' |cut:')' }}"
+              class="text-decoration-none text-reset">
+              {{ site_phone }}
+            </a>
+          </p>
+          <p>
+            <strong>Email:</strong>
+            <span>
+              {{ site_email }}
+            </span>
+          </p>
+          <div class="social-links d-flex mt-4">
+          {% if site_twitter != '' %}<a href="{{site_twitter| default:"#"}}"><i class="bi bi-twitter-x"></i></a>{% endif %}
+          {% if site_facebook != '' %}<a href="{{site_facebook| default:"#"}}"><i class="bi bi-facebook"></i></a>{% endif %}
+          {% if site_instagram != '' %}<a href="{{site_instagram| default:"#"}}"><i class="bi bi-instagram"></i></a>{% endif %}
+          {% if site_linkedin != '' %}<a href="{{site_linkedin| default:"#"}}"><i class="bi bi-linkedin"></i></a>{% endif %}
+          {% if site_youtube != '' %}<a href="{{site_youtube| default:"#"}}"><i class="bi bi-youtube"></i></a>{% endif %}
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="container copyright text-center mt-4">
+      <p>© <span>Авторське право</span> <strong class="px-1 sitename">БІЛДІНГ ЕСТЕЙТ</strong> <span>Всі права захищено</span></p>
+    </div>
+
+  </footer>

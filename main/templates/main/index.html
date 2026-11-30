@@ -1,0 +1,379 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block header %}
+  {% include "includes/header.html" %}
+{% endblock header %}
+
+{% block content %}
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row align-items-center">
+          <div class="col-lg-6">
+            <div class="hero-content" data-aos="fade-right" data-aos-delay="200">
+              <span class="subtitle">Надійний генеральний підрядник у будівництві</span>
+              <h1>{{page.h1}}</h1>
+              <p>{{page.hero_text}}</p>
+
+              <div class="hero-buttons">
+                <a href="{% url "portfolio:portfolio" %}" class="btn-primary">Наші проекти</a>
+                <div class="watch-video d-flex align-items-center position-relative">
+                  <i class="bi bi-play-circle"></i>
+                  <a href="{{page.hero_video}}" class="glightbox stretched-link">Переглянути презентацію</a>
+                </div>
+              </div>
+
+              <div class="trust-badges">
+                <div class="badge-item">
+                  <i class="bi bi-building-check"></i>
+                  <div class="badge-text">
+                    <span class="count">{{page.hero_years_experience}}</span>
+                    <span class="label">Років досвіду</span>
+                  </div>
+                </div>
+                <div class="badge-item">
+                  <i class="bi bi-trophy"></i>
+                  <div class="badge-text">
+                    <span class="count">{{page.hero_projects_completed}}</span>
+                    <span class="label">Реалізованих проєктів</span>
+                  </div>
+                </div>
+                <div class="badge-item">
+                  <i class="bi bi-people"></i>
+                  <div class="badge-text">
+                    <span class="count">{{page.hero_satisfied_clients}}</span>
+                    <span class="label">Задоволених клієнтів</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+            <div class="hero-image">
+              <img src="{{page.hero_img.url}}" alt="{{page.hero_img_alt}}" class="img-fluid">
+              <div class="image-badge">
+                <span class="d-none d-md-block">Контроль якості на всіх етапах будівництва</span>
+                <p>Сучасні стандарти управління проєктами</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Hero Section -->
+
+    <!-- About Section -->
+
+
+    <!-- Services Section -->
+    <section id="services" class="services section">
+
+      <!-- Section Title -->
+      <div class="container section-title">
+        <h2>{{page.sub_title_services}}</h2>
+        <p>{{page.sub_text_services}}</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+          {% for s in services %}
+          <div class="col-lg-4" data-aos="fade-up" data-aos-delay="200">
+            <div class="service-card">
+              <div class="service-icon">
+                <i class="bi bi-building"></i>
+              </div>
+              <h3>{{s.name}}</h3>
+              <p>{{s.sub_text}}</p>
+              <div class="service-features">
+                <span><i class="bi bi-check-circle"></i> {{s.option_1}}</span>
+                <span><i class="bi bi-check-circle"></i> {{s.option_2}}</span>
+                <span><i class="bi bi-check-circle"></i> {{s.option_3}}</span>
+              </div>
+              <a href="{% url "services:service" s.slug %}" class="service-link">Детальніше <i class="bi bi-arrow-right"></i></a>
+            </div>
+          </div><!-- End Service Item -->          
+          {% endfor %}
+        </div>
+      </div>
+
+    </section><!-- /Services Section -->
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects section">
+
+      <!-- Section Title -->
+      <div class="container section-title">
+        <h2>{{page.sub_title_portfolio}}</h2>
+        <p>{{page.sub_text_portfolio}}</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="projects-grid">
+
+          {% for p in portfolio %}
+          <div class="project-item" data-aos="zoom-in" data-aos-delay="100">
+            <div class="project-content">
+              <div class="project-header">
+                <span class="project-category">{{p.type}}</span>
+                <span class="project-status completed">{{p.get_status_display}}</span>
+              </div>
+              <h3 class="project-title">{{p.name}}</h3>
+              <div class="project-details">
+                <div class="project-info">
+                  <p>{{p.content_brif}}</p>
+                  <div class="project-specs">
+                    <span class="spec-item">
+                      <i class="bi bi-building"></i>
+                      {{p.option_1}}
+                    </span>
+                    <span class="spec-item">
+                      <i class="bi bi-calendar-check"></i>
+                      {{p.option_2}}
+                    </span>
+                  </div>
+                </div>
+                <div class="project-location">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>{{p.location}}</span>
+                </div>
+              </div>
+              <a href="{% url "portfolio:portfolio-details" p.slug %}" class="project-link">
+                <span>Дивитись проект</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+            <div class="project-visual">
+              <img src="{{p.img.url}}" alt="{{p.img_alt}}" class="img-fluid">
+              <div class="project-badge">
+                <i class="bi bi-award"></i>
+              </div>
+            </div>
+          </div><!-- End Project Item -->
+          {% endfor %}
+        </div>
+      </div>
+    </section><!-- /Projects Section -->
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="testimonials section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="testimonials-slider swiper init-swiper">
+          <script type="application/json" class="swiper-config">
+            {
+              "loop": true,
+              "speed": 600,
+              "autoplay": {
+                "delay": 5000
+              },
+              "slidesPerView": 1,
+              "spaceBetween": 30,
+              "pagination": {
+                "el": ".swiper-pagination",
+                "type": "bullets",
+                "clickable": true
+              },
+              "navigation": {
+                "nextEl": ".swiper-button-next",
+                "prevEl": ".swiper-button-prev"
+              }
+            }
+          </script>
+          <div class="swiper-wrapper">
+            {% for t in testimonials %}
+            <div class="swiper-slide">
+              <div class="testimonial-slide" data-aos="fade-up" data-aos-delay="200">
+                <div class="testimonial-header">
+                  <div class="quote-icon">
+                    <i class="bi bi-quote"></i>
+                  </div>
+                </div>
+                <div class="testimonial-body">
+                  <p>{{t.testimonials_message}}</p>
+                </div>
+                <div class="testimonial-footer">
+                  <div class="author-info">
+                    <img src="{{t.testimonials_img.url}}" alt="{{t.testimonials_name}} з {{t.testimonials_company}}" class="author-avatar">
+                    <div class="author-details">
+                      <h4>{{t.testimonials_name}}</h4>
+                      <span class="role">{{t.testimonials_position}}</span>
+                      <span class="company">{{t.testimonials_company}}</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>            
+            {% endfor %}
+          </div>
+
+          <div class="swiper-navigation-wrapper">
+            <div class="swiper-button-prev"></div>
+            <div class="swiper-pagination"></div>
+            <div class="swiper-button-next"></div>
+          </div>
+
+        </div>
+
+      </div>
+
+    </section><!-- /Testimonials Section -->
+
+    <!-- Certifications Section -->
+    <section id="certifications" class="certifications section">
+
+      <!-- Section Title -->
+      <div class="container section-title">
+        <h2>{{page.sub_title_certif}}</h2>
+        <p>{{page.sub_text_certif}}</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row align-items-center mb-5 content">
+          <div class="col-lg-6" data-aos="fade-right" data-aos-delay="200">
+            <h2>{{page.title_certif}}</h2>
+            <p>{{page.text_certif}}</p>
+          </div>
+          <div class="col-lg-6" data-aos="fade-left" data-aos-delay="300">
+            <div class="badge-highlight">
+              <img src="{{page.img_certif.url}}" alt="{{page.img_certif_alt}}" class="img-fluid">
+              <div class="badge-content">
+                <h4>{{page.title_certif_img}}</h4>
+                <p>{{page.text_certif_img}}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="certification-grid" data-aos="fade-up" data-aos-delay="400">
+          {% for c in page.certif.all %}
+          <div class="cert-card" data-aos="flip-left" data-aos-delay="100">
+            <div class="cert-icon">
+              <img src="{{c.img.url}}" alt="{{c.alt_img}}" class="img-fluid">
+            </div>
+            <div class="cert-details">
+              <h5>{{c.title}}</h5>
+              <span class="cert-category">{{c.sub_title}}</span>
+              <p>{{c.text}}</p>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+
+        <div class="achievements-banner" data-aos="zoom-in" data-aos-delay="700">
+          <div class="row text-center">
+            <div class="col-lg-4 col-sm-4">
+              <div class="achievement-item">
+                <i class="bi bi-clock-history"></i>
+                <h3>{{page.hero_years_experience}}</h3>
+                <p>Років досвіду</p>
+              </div>
+            </div>
+            <div class="col-lg-4 col-sm-4">
+              <div class="achievement-item">
+                <i class="bi bi-trophy"></i>
+                <h3>{{page.hero_projects_completed}}</h3>
+                <p>Реалізованих проєктів</p>
+              </div>
+            </div>
+            <div class="col-lg-4 col-sm-4">
+              <div class="achievement-item">
+                <i class="bi bi-people"></i>
+                <h3>{{page.hero_satisfied_clients}}</h3>
+                <p>Задоволених клієнтів</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Certifications Section -->
+
+    <!-- Team Section -->
+    <section id="team" class="team section">
+
+      <!-- Section Title -->
+      <div class="container section-title">
+        <h2>{{page.sub_title_team}}</h2>
+        <p>{{page.sub_text_team}}</p>
+      </div><!-- End Section Title -->
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row gy-4">
+          {% for person in team %}
+          <div class="col-lg-4 col-md-6 d-none d-md-block aos-init aos-animate" data-aos="fade-up" data-aos-delay="100">
+            <div class="team-card featured">
+              <div class="team-header">
+                <div class="team-image">
+                  <img src="{{person.team_img.url}}" class="img-fluid" alt="{{person.team_name}} {{team.team_position}}">
+                </div>
+                <div class="team-info">
+                  <h4>{{person.team_name}}</h4>
+                  <span class="position">{{person.team_position}}</span>
+                  <div class="contact-info">
+                    <a href="mailto:{{person.email}}"><i class="bi bi-envelope"></i> {{person.email}}</a>
+                    <a href="tel:{{person.phone}}"><i class="bi bi-telephone"></i> {{person.phone}}</a>
+                  </div>
+                </div>
+              </div>
+              <div class="team-details">
+                <p>{{person.team_description}}</p>
+                <div class="credentials">
+                  <div class="cred-item">
+                    <i class="bi bi-award"></i>
+                    <span>{{person.option_1}}</span>
+                  </div>
+                  <div class="cred-item">
+                    <i class="bi bi-shield-check"></i>
+                    <span>{{person.option_2}}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-4 col-md-6 d-block d-md-none" data-aos="fade-up" data-aos-delay="300">
+            <div class="team-card compact">
+              <div class="member-photo">
+                <img src="{{person.team_img.url}}" class="img-fluid" alt="{{person.team_name}} {{team.team_position}}">
+                <div class="hover-overlay">
+                  <div class="overlay-content">
+                    <h5>{{person.team_name}}</h5>
+                    <span>{{team.team_position}}</span>
+                    <div class="quick-contact">
+                      <a href="mailto:{{person.email}}"><i class="bi bi-envelope"></i> </a>
+                      <a href="tel:{{person.phone}}"><i class="bi bi-telephone"></i> </a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+              <div class="member-summary">
+                <h5>{{person.team_name}}</h5>
+                <span>{{person.team_position}}</span>
+                <div class="skills">
+                  <span class="skill-tag">{{person.option_1}}</span>
+                  <span class="skill-tag">{{person.option_2}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+
+        </div>
+
+      </div>
+
+    </section><!-- /Team Section -->
+
+{% endblock content %}

@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block header %}
+  {% include "includes/header.html" %}
+{% endblock header %}
+
+{% block content %}
+
+    {% include "main/includes/page_title.html" %}
+
+    <!-- Service Details Section -->
+    <section id="service-details" class="service-details section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row">
+          <div class="col-lg-4 order-lg-2">
+            <div class="service-sidebar" data-aos="fade-left" data-aos-delay="200">
+
+              <div class="service-overview-card">
+                <div class="service-icon">
+                  <i class="bi bi-building"></i>
+                </div>
+                <h3>{{service.title}}</h3>
+                <p>{{service.text}}</p>
+              </div>
+
+              <div class="quick-info-card">
+                <h4>Інформація про проект</h4>
+                <div class="info-grid">
+                  {% for item in service.data.all %}
+                  <div class="info-row">
+                    <span class="label">{{item.key}}</span>
+                    <span class="value">{{item.feture}}</span>
+                  </div>                  
+                  {% endfor %}
+                </div>
+              </div>
+
+              <div class="contact-action-card">
+                <h4>Готові розпочати реалізацію проєкту?</h4>
+                <p class="contact-text">Зв’яжіться з нашими спеціалістами, щоб отримати консультацію та попередню оцінку вартості проєкту. Ми допоможемо реалізувати ваш об’єкт якісно, вчасно та відповідно до всіх вимог.</p>
+                <div class="contact-methods">
+                  <a href="tel:{{site_phone}}" class="contact-btn">
+                    <i class="bi bi-telephone-fill"></i>
+                    <span>Зателефонувати</span>
+                  </a>
+                  <a href="mailto:{{site_email}}" class="contact-btn">
+                    <i class="bi bi-envelope-fill"></i>
+                    <span>Написати на email</span>
+                  </a>
+                </div>
+              </div>
+
+            </div><!-- End Service Sidebar -->
+          </div>
+
+          <div class="col-lg-8 order-lg-1">
+            <div class="service-main-content">
+
+              <div class="hero-section" data-aos="zoom-in" data-aos-delay="150">
+                <img src="{{service.img_main.url}}" alt="{{service.img_main_alt}}" class="img-fluid">
+                <div class="hero-overlay">
+                  <div class="hero-badge">
+                    <i class="bi bi-award"></i>
+                    <span>Licensed &amp; Insured</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="content-section" data-aos="fade-up" data-aos-delay="200">
+                <div class="content-intro">
+                  {{service.content|safe}}
+                </div>
+              </div>
+
+              <div class="capabilities-grid" data-aos="fade-up" data-aos-delay="250">
+                <h2>Наші можливості</h2>
+                <div class="row g-4">
+                  {% for item in service.сapabilities.all %}
+                  <div class="col-md-6">
+                    <div class="capability-card">
+                      <div class="capability-icon">
+                        <i class="bi bi-building-gear"></i>
+                      </div>
+                      <h4>{{item.title}}</h4>
+                      <p>{{item.text}}</p>
+                    </div>
+                  </div>                  
+                  {% endfor %}
+
+                </div>
+              </div>
+
+              <div class="methodology-section" data-aos="fade-up" data-aos-delay="300">
+                <h2>Наша методологія роботи</h2>
+                <div class="methodology-timeline">
+                  {% for item in service.methodology.all %}
+                  <div class="timeline-item">
+                    <div class="timeline-marker">
+                      <span class="phase-number">{{ forloop.counter }}</span>
+                    </div>
+                    <div class="timeline-content">
+                      <h4>{{item.title}}</h4>
+                      <p>{{item.text}}</p>
+                      <ul class="phase-features">
+                        <li>{{item.option_1}}</li>
+                        <li>{{item.option_2}}</li>
+                        <li>{{item.option_3}}</li>
+                      </ul>
+                    </div>
+                  </div>                  
+                  {% endfor %}
+
+
+                </div>
+              </div>
+
+            </div><!-- End Service Main Content -->
+          </div>
+        </div>
+
+      </div>
+
+    </section><!-- /Service Details Section -->
+{% endblock content %}

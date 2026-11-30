@@ -1,0 +1,68 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block header %}
+  {% include "includes/header.html" %}
+{% endblock header %}
+
+{% block content %}
+
+    {% include "main/includes/page_title.html" %}
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="projects-grid">
+
+          {% for p in portfolio_list %}
+          <div class="project-item" data-aos="zoom-in" data-aos-delay="100">
+            <div class="project-content">
+              <div class="project-header">
+                <span class="project-category">{{p.type}}</span>
+                <span class="project-status">{{p.get_status_display}}</span>
+              </div>
+              <h3 class="project-title">{{p.name}}</h3>
+              <div class="project-details">
+                <div class="project-info">
+                  <p>{{p.content_brif}}</p>
+                  <div class="project-specs">
+                    <span class="spec-item">
+                      <i class="bi bi-building"></i>
+                      {{p.option_1}}
+                    </span>
+                    <span class="spec-item">
+                      <i class="bi bi-calendar-check"></i>
+                      {{p.option_2}}
+                    </span>
+                  </div>
+                </div>
+                <div class="project-location">
+                  <i class="bi bi-geo-alt-fill"></i>
+                  <span>{{p.location}}</span>
+                </div>
+              </div>
+              <a href="{% url 'portfolio:portfolio-details' p.slug %}" class="project-link">
+                <span>Детальніше</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
+            <div class="project-visual">
+              <img src="{{p.img.url}}" alt="{{p.img_alt}}" class="img-fluid">
+              <div class="project-badge">
+                <i class="bi bi-award"></i>
+              </div>
+            </div>
+          </div><!-- End Project Item -->
+          
+          {% endfor %}
+
+        </div>
+
+      </div>
+
+    </section><!-- /Projects Section -->
+
+
+{% endblock content %}

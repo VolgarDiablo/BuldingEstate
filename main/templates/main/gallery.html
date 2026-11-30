@@ -1,0 +1,130 @@
+{% extends "base.html" %}
+{% load static %}
+
+
+{% block header %}
+  {% include "includes/header.html" %}
+{% endblock header %}
+
+{% block content %}
+
+    {% include "main/includes/page_title.html" %}
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="gallery section">
+
+      <div class="container" data-aos="fade-up" data-aos-delay="100">
+
+        <div class="row">
+          <div class="col-lg-12 text-center">
+            <h2 class="section-heading">Галерея реалізованих проєктів</h2>
+            <p class="section-subheading">Перегляньте приклади реалізованих нами комерційних об’єктів — від початкових етапів будівництва до завершених проєктів.</p>
+          </div>
+        </div>
+
+        <div class="isotope-layout" data-default-filter="*" data-layout="masonry" data-sort="original-order">
+          <ul class="gallery-filters isotope-filters aos-init aos-animate" data-aos="fade-up" data-aos-delay="200">
+            <li data-filter="*" class="filter-active">Всі</li>
+            {% for p in portfolio %}
+            <li data-filter=".{{p.slug}}">{{p.name}}</li>
+            {% endfor %}
+            {% if photo.project.all == Null %}<li data-filter=".others">Інше</li>{% endif %}
+          </ul>
+      
+          <div class="row gy-4 isotope-container" data-aos="fade-up" data-aos-delay="300">
+
+            {% include "main/includes/gallery_items.html" %}
+          </div><!-- End Gallery Items Container -->
+
+        </div>
+
+      </div>
+
+    </section><!-- /Gallery Section -->
+ {% if photos.paginator.num_pages > 1 %}
+
+<section id="category-pagination" class="category-pagination section">
+
+    <div class="container">
+        <div class="pagination-wrapper"
+             data-aos="fade-up"
+             data-aos-delay="100">
+
+        
+
+            <div class="page-info">
+                Сторінка
+                <strong>{{ photos.number }}</strong>
+                з
+                <strong>{{ photos.paginator.num_pages }}</strong>
+            </div>
+
+            <nav aria-label="Page navigation">
+
+                <div class="pagination-track">
+
+                 
+
+                    {% if photos.has_previous %}
+                    <a href="?page={{ photos.previous_page_number }}"
+                       class="nav-arrow prev"
+                       aria-label="Previous page">
+
+                        <i class="bi bi-chevron-left"></i>
+
+                    </a>
+                    {% endif %}
+
+
+                
+
+                    <div class="page-numbers">
+
+                        {% for num in photos.paginator.page_range %}
+
+                            {% if photos.number == num %}
+
+                                <a href="?page={{ num }}"
+                                   class="page-num active">
+                                    {{ num }}
+                                </a>
+
+                            {% else %}
+
+                                <a href="?page={{ num }}"
+                                   class="page-num">
+                                    {{ num }}
+                                </a>
+
+                            {% endif %}
+
+                        {% endfor %}
+
+                    </div>
+
+
+               
+
+                    {% if photos.has_next %}
+                    <a href="?page={{ photos.next_page_number }}"
+                       class="nav-arrow next"
+                       aria-label="Next page">
+
+                        <i class="bi bi-chevron-right"></i>
+
+                    </a>
+                    {% endif %}
+
+                </div>
+
+            </nav>
+
+        </div>
+    </div>
+
+</section>
+
+{% endif %}
+
+
+{% endblock content %}
